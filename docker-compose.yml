@@ -1,13 +1,14 @@
 services:
   restream:
-    #image: docker.angie.software/angie:1.11.4-alpine
-    build: angie_rtmp
+    build: nginx_rtmp
     restart: unless-stopped
     container_name: restream
     volumes:
-      - ./web:/usr/share/angie/html:ro
-      - ./rtmp.conf:/etc/angie/rtmp.d/rtmp.conf:ro
-      - ./http.conf:/etc/angie/http.d/default.conf:ro
+      - ./web/index.html:/var/www/web/index.html:ro
+      - ./web/stat.xsl:/var/www/web/stat.xsl:ro
+      - ./web/rtmp/stat.xsl:/var/www/web/rtmp/stat.xsl:ro
+      - ./rtmp.conf:/etc/nginx/rtmp.d/rtmp.conf:ro
+      - ./http.conf:/etc/nginx/http.d/default.conf:ro
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
     environment:
