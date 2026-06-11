@@ -1,3 +1,4 @@
+---
 services:
   restream:
     #image: docker.angie.software/angie:1.11.4-alpine
